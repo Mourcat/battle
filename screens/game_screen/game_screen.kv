@@ -1,4 +1,5 @@
 #: import MDFlatButton kivymd.uix.button.MDFlatButton
+#: import dp kivy.metrics.dp
 
 
 <GameScreen>
@@ -7,8 +8,11 @@
         orientation: 'vertical'
 
         BoxLayout:
+            id: gamebar
+            size_hint_y: None
+            height: dp(60)
+
             canvas.before:
-                # BoxShadow statements
                 Color:
                     rgba: 1, 1, 1, 0.65
                 BoxShadow:
@@ -19,29 +23,25 @@
                     spread_radius: -10, -10
                     border_radius: 10, 10, 10, 10
             canvas:
-                # target element statements
                 Color:
                     rgba: 0, 0, 0, 1
                 Rectangle:
                     pos: self.pos
                     size: self.size
-                    id: gamebar
-            
-            size_hint_y: None
-            height: dp(60)
+
 
             Image:
                 source: r"assets\transmission.png"
                 size_hint: (.6, .6)
                 pos_hint: {'center_x': 0.2, 'center_y': 0.5}
-            
+
             Label:
                 text: app.title.upper()
                 size_hint_x: 1.2
 
             Label:
                 id: fuel_lbl
-                
+
             Label:
                 id: force_lbl
 
@@ -54,6 +54,23 @@
             MDFlatButton:
                 text: 'MENU'
                 pos_hint: {'center_x': 0.5,'center_y': 0.5}
+                on_release: app.sm.current = "menu_screen"
 
         RelativeLayout:
             id: gamelay
+
+            canvas.before:
+                Color:
+                    rgba: 0.5, 0.7, 1, 1
+                Rectangle:
+                    pos: 0, root.ground_y
+                    size: self.width, self.height - root.ground_y
+                Color:
+                    rgba: 0.3, 0.6, 0.2, 1
+                Rectangle:
+                    pos: 0, 0
+                    size: self.width, root.ground_y
+
+</BoxLayout>
+
+</GameScreen>

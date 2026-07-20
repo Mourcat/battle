@@ -1,0 +1,93 @@
+#: import MDRectangleFlatButton kivymd.uix.button.MDRectangleFlatButton
+#: import MDLabel kivymd.uix.label.MDLabel
+#: import Button kivy.uix.button.Button
+#: import dp kivy.metrics.dp
+
+
+<OptionsScreen>
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(20)
+
+        # AppBar
+        BoxLayout:
+            size_hint_y: None
+            height: dp(60)
+            padding: dp(10)
+
+            MDLabel:
+                text: "OPTIONS"
+                halign: "center"
+                theme_text_color: "Primary"
+                font_style: "H4"
+                size_hint_x: 1
+
+            MDRectangleFlatButton:
+                text: "BACK"
+                font_style: "H6"
+                size_hint_x: None
+                width: dp(100)
+                on_release: root.on_back()
+
+        # Options content
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: dp(30)
+            padding: dp(50)
+
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: dp(60)
+                spacing: dp(20)
+
+                MDLabel:
+                    text: "Sound"
+                    font_style: "H5"
+                    size_hint_x: None
+                    width: dp(150)
+
+                Button:
+                    id: sound_toggle
+                    text: "ON"
+                    group: "sound"
+                    state: "down"
+
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: dp(60)
+                spacing: dp(20)
+
+                MDLabel:
+                    text: "Graphics"
+                    font_style: "H5"
+                    size_hint_x: None
+                    width: dp(150)
+
+                MDRectangleFlatButton:
+                    id: graphics_btn
+                    text: "HIGH"
+                    font_style: "H6"
+                    on_release: root.on_graphics_change(self)
+
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: dp(60)
+                spacing: dp(20)
+
+                MDLabel:
+                    text: "Controls"
+                    font_style: "H5"
+                    size_hint_x: None
+                    width: dp(150)
+
+                MDRectangleFlatButton:
+                    id: controls_btn
+                    text: "WASD"
+                    font_style: "H6"
+                    on_release: root.on_control_change(self)
+
+</OptionsScreen>

@@ -1,0 +1,67 @@
+#: import MDRectangleFlatButton kivymd.uix.button.MDRectangleFlatButton
+#: import MDLabel kivymd.uix.label.MDLabel
+#: import dp kivy.metrics.dp
+
+
+<MenuScreen>
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(20)
+
+        MDLabel:
+            text: "BATTLE TANKS"
+            halign: "center"
+            theme_text_color: "Primary"
+            font_style: "H2"
+            size_hint_y: None
+            height: dp(80)
+
+        Widget:
+            size_hint_y: 0.3
+
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: dp(15)
+            size_hint_y: None
+            height: dp(300)
+
+            MDRectangleFlatButton:
+                text: "START"
+                font_style: "H5"
+                on_release: app.sm.current = "game_screen"
+                size_hint_y: None
+                height: dp(60)
+
+            MDRectangleFlatButton:
+                text: "LOAD"
+                font_style: "H5"
+                on_release: root.on_load()
+                size_hint_y: None
+                height: dp(60)
+
+            MDRectangleFlatButton:
+                text: "OPTIONS"
+                font_style: "H5"
+                on_release: root.on_options()
+                size_hint_y: None
+                height: dp(60)
+
+            MDRectangleFlatButton:
+                text: "CREDITS"
+                font_style: "H5"
+                on_release: root.on_credits()
+                size_hint_y: None
+                height: dp(60)
+
+            MDRectangleFlatButton:
+                text: "EXIT"
+                font_style: "H5"
+                on_release: root.on_exit()
+                size_hint_y: None
+                height: dp(60)
+
+        Widget:
+
+</MenuScreen>
